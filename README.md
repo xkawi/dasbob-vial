@@ -59,7 +59,147 @@ Hold a thumb key to reach a layer; tap it for the normal key.
 - **Caps Word:** the H position on Nav. With Shift it is Caps Lock.
 - **Layer locks:** on the thumb-key layers, some top- and bottom-row keys on the thumb's own side switch the default layer when double-tapped. To get back, double-tap Base: R position on Nav/Mouse/Media, U position on Num/Sym/Fun.
 
-The full layout is in `keyboards/dasbob/keymaps/vial/keymap.c`.
+### Keymap drawings
+
+These are the firmware defaults from `keymap.c`. Changes made in Vial don't show up here.
+
+- `(held)` is the thumb key you hold to reach the layer. An empty box does nothing.
+- `*Name` needs a **double tap**: it locks that layer as the default. `*Boot` enters the bootloader.
+- `Ms` moves the mouse pointer and `Whl` scrolls. `CapsWd` is Caps Word.
+
+#### Base: top line is tap, bottom line is hold
+
+The Extra layer is identical to this one.
+
+```text
++------+------+------+------+------+     +------+------+------+------+------+
+|  Q   |  W   |  E   |  R   |  T   |     |  Y   |  U   |  I   |  O   |  P   |
+|      |      |      |      |      |     |      |      |      |      |      |
++------+------+------+------+------+     +------+------+------+------+------+
+|  A   |  S   |  D   |  F   |  G   |     |  H   |  J   |  K   |  L   |  '   |
+|Super | Alt  | Ctrl |Shift |      |     |      |Shift | Ctrl | Alt  |Super |
++------+------+------+------+------+     +------+------+------+------+------+
+|  Z   |  X   |  C   |  V   |  B   |     |  N   |  M   |  ,   |  .   |  /   |
+|Button|AltGr |      |      |      |     |      |      |      |AltGr |Button|
++------+------+------+------+------+     +------+------+------+------+------+
+              | Esc  |Space | Tab  |     |Enter | Bksp | Del  |
+              |Media | Nav  |Mouse |     | Sym  | Num  | Fun  |
+              +------+------+------+     +------+------+------+
+```
+
+#### Nav: hold Space
+
+```text
++------+------+------+------+------+     +------+------+------+------+------+
+|*Boot | *Tap |*Extra|*Base |      |     | Redo |Paste | Copy | Cut  | Undo |
++------+------+------+------+------+     +------+------+------+------+------+
+|Super | Alt  | Ctrl |Shift |      |     |CapsWd| Left | Down |  Up  |Right |
++------+------+------+------+------+     +------+------+------+------+------+
+|      |AltGr | *Num | *Nav |      |     | Ins  | Home | PgDn | PgUp | End  |
++------+------+------+------+------+     +------+------+------+------+------+
+              |      |(held)|      |     |Enter | Bksp | Del  |
+              +------+------+------+     +------+------+------+
+```
+
+#### Mouse: hold Tab
+
+```text
++------+------+------+------+------+     +------+------+------+------+------+
+|*Boot | *Tap |*Extra|*Base |      |     | Redo |Paste | Copy | Cut  | Undo |
++------+------+------+------+------+     +------+------+------+------+------+
+|Super | Alt  | Ctrl |Shift |      |     |      |Ms Lt |Ms Dn |Ms Up |Ms Rt |
++------+------+------+------+------+     +------+------+------+------+------+
+|      |AltGr | *Sym |*Mouse|      |     |      |Whl Lt|Whl Dn|Whl Up|Whl Rt|
++------+------+------+------+------+     +------+------+------+------+------+
+              |      |      |(held)|     |RClick|LClick|MClick|
+              +------+------+------+     +------+------+------+
+```
+
+#### Media: hold Esc
+
+```text
++------+------+------+------+------+     +------+------+------+------+------+
+|*Boot | *Tap |*Extra|*Base |      |     |      |      |      |      |      |
++------+------+------+------+------+     +------+------+------+------+------+
+|Super | Alt  | Ctrl |Shift |      |     |      | Prev | Vol- | Vol+ | Next |
++------+------+------+------+------+     +------+------+------+------+------+
+|      |AltGr | *Fun |*Media|      |     |      |      |      |      |      |
++------+------+------+------+------+     +------+------+------+------+------+
+              |(held)|      |      |     | Stop | Play | Mute |
+              +------+------+------+     +------+------+------+
+```
+
+#### Num: hold Backspace
+
+```text
++------+------+------+------+------+     +------+------+------+------+------+
+|  [   |  7   |  8   |  9   |  ]   |     |      |*Base |*Extra| *Tap |*Boot |
++------+------+------+------+------+     +------+------+------+------+------+
+|  ;   |  4   |  5   |  6   |  =   |     |      |Shift | Ctrl | Alt  |Super |
++------+------+------+------+------+     +------+------+------+------+------+
+|  `   |  1   |  2   |  3   |  \   |     |      | *Num | *Nav |AltGr |      |
++------+------+------+------+------+     +------+------+------+------+------+
+              |  .   |  0   |  -   |     |      |(held)|      |
+              +------+------+------+     +------+------+------+
+```
+
+#### Sym: hold Enter
+
+```text
++------+------+------+------+------+     +------+------+------+------+------+
+|  {   |  &   |  *   |  (   |  }   |     |      |*Base |*Extra| *Tap |*Boot |
++------+------+------+------+------+     +------+------+------+------+------+
+|  :   |  $   |  %   |  ^   |  +   |     |      |Shift | Ctrl | Alt  |Super |
++------+------+------+------+------+     +------+------+------+------+------+
+|  ~   |  !   |  @   |  #   |  |   |     |      | *Sym |*Mouse|AltGr |      |
++------+------+------+------+------+     +------+------+------+------+------+
+              |  (   |  )   |  _   |     |(held)|      |      |
+              +------+------+------+     +------+------+------+
+```
+
+#### Fun: hold Delete
+
+```text
++------+------+------+------+------+     +------+------+------+------+------+
+| F12  |  F7  |  F8  |  F9  |PrtSc |     |      |*Base |*Extra| *Tap |*Boot |
++------+------+------+------+------+     +------+------+------+------+------+
+| F11  |  F4  |  F5  |  F6  |ScrLk |     |      |Shift | Ctrl | Alt  |Super |
++------+------+------+------+------+     +------+------+------+------+------+
+| F10  |  F1  |  F2  |  F3  |Pause |     |      | *Fun |*Media|AltGr |      |
++------+------+------+------+------+     +------+------+------+------+------+
+              | Menu |Space | Tab  |     |      |      |(held)|
+              +------+------+------+     +------+------+------+
+```
+
+#### Button: hold Z or /
+
+```text
++------+------+------+------+------+     +------+------+------+------+------+
+| Undo | Cut  | Copy |Paste | Redo |     | Redo |Paste | Copy | Cut  | Undo |
++------+------+------+------+------+     +------+------+------+------+------+
+|Super | Alt  | Ctrl |Shift |      |     |      |Shift | Ctrl | Alt  |Super |
++------+------+------+------+------+     +------+------+------+------+------+
+| Undo | Cut  | Copy |Paste | Redo |     | Redo |Paste | Copy | Cut  | Undo |
++------+------+------+------+------+     +------+------+------+------+------+
+              |MClick|LClick|RClick|     |RClick|LClick|MClick|
+              +------+------+------+     +------+------+------+
+```
+
+#### Tap: only when locked
+
+Plain keys with no hold actions, for games and the like. It is in **Colemak-DH** order, not QWERTY (the Miryoku default). It also has no key for leaving it: unplug USB and plug it back in to return to Base.
+
+```text
++------+------+------+------+------+     +------+------+------+------+------+
+|  Q   |  W   |  F   |  P   |  B   |     |  J   |  L   |  U   |  Y   |  '   |
++------+------+------+------+------+     +------+------+------+------+------+
+|  A   |  R   |  S   |  T   |  G   |     |  M   |  N   |  E   |  I   |  O   |
++------+------+------+------+------+     +------+------+------+------+------+
+|  Z   |  X   |  C   |  D   |  V   |     |  K   |  H   |  ,   |  .   |  /   |
++------+------+------+------+------+     +------+------+------+------+------+
+              | Esc  |Space | Tab  |     |Enter | Bksp | Del  |
+              +------+------+------+     +------+------+------+
+```
 
 ## Change the firmware
 
