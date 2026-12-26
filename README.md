@@ -365,3 +365,9 @@ The setting numbers in `seed_miryoku_defaults()` (3, 22 and 25) come from `quant
 - Layout: [Miryoku](https://github.com/manna-harbour/miryoku) by Manna Harbour
 - DASBOB port of Miryoku: [beekeeb](https://github.com/beekeeb/miryoku_qmk_dasbob)
 - `vial.json`: [scrambletools](https://github.com/scrambletools/vial-qmk-dasbob) and [beekeeb](https://github.com/beekeeb/vial-qmk-dasbob)
+
+## Licence
+
+GPL-2.0-or-later, the same as QMK and Vial. See [LICENSE](LICENSE).
+
+You may use, change and share this project. If you share it, or firmware built from it, you must offer the source under the same terms. Copyright in the parts listed under [Credits](#credits) stays with their authors.
